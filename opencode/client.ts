@@ -78,8 +78,10 @@ export async function sendPrompt(
     throw new Error(`Prompt 失败: ${response.status}`);
   }
 
-  const promptData = await response.json() as { parts?: Array<{ type: string; text?: string }> };
-  const parts = promptData.parts || [];
+  const promptData = (await response.json()) as
+    | { parts?: Array<{ type: string; text?: string }> }
+    | null;
+  const parts = promptData?.parts || [];
 
   const textParts = parts.filter(
     (p: { type: string; text?: string }) => p.type === "text",
